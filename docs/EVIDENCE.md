@@ -20,9 +20,13 @@ python -m pytest -q
 
 | Run | Result | Wall time |
 |---|---|---:|
-| Working tree (`python -m pytest -q`) | **168 passed**, 0 failed | 31.47 s |
-| Fresh `git clone` of the committed repository (`python -m pytest -q`) | **168 passed**, 0 failed | 32.55 s |
+| Working tree (`python -m pytest -q`), first run 04:16 KST | **168 passed**, 0 failed | 31.47 s |
+| Fresh `git clone` of the committed repository (`python -m pytest -q`), 04:17 KST | **168 passed**, 0 failed | 32.55 s |
+| Working tree, final re-run at packaging | **168 passed**, 0 failed | 31.61 s |
+| Fresh `git clone`, final re-run at packaging | **168 passed**, 0 failed | 32.09 s |
 | Fresh clone, built-in vectors (`python -m framewright selftest`) | 11/11 checks passed | < 1 s |
+
+The suite takes about 31–33 s on this machine; the small variation between runs is machine noise.
 
 The slowest tests are the deliberately huge ones: the 10 MB capture (`I-09`, 14.81 s), 250 random
 byte streams through the red-team session (5.27 s), 10,000 random seeds (`P-01`, 4.70 s), and the
