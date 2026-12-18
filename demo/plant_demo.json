@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "name": "Pump skid 2 — captured bench session",
+  "unit": 1,
+  "baud": 9600,
+  "gap_ms": 5.0,
+  "steps": [
+    {"op": "read", "unit": 1, "function": 3, "address": 0, "quantity": 2, "values": [231, 655]},
+    {"op": "write_single", "unit": 1, "function": 6, "address": 10, "value": 1},
+    {"op": "read", "unit": 1, "function": 4, "address": 0, "quantity": 2, "values": [215, 64]},
+    {"op": "read", "unit": 1, "function": 3, "address": 0, "quantity": 2, "values": [232, 651],
+     "faults": {"response": ["crc_swap"]}, "expect": "error"},
+    {"op": "read", "unit": 1, "function": 3, "address": 0, "quantity": 130, "expect": "error"},
+    {"op": "read", "unit": 2, "function": 3, "address": 0, "quantity": 2, "values": [1100, 45]},
+    {"op": "read", "unit": 1, "function": 3, "address": 0, "quantity": 2, "values": [9999, 655],
+     "expect": "ok"},
+    {"op": "write_multiple", "unit": 1, "function": 16, "address": 20, "values": [10, 20]},
+    {"op": "read", "unit": 1, "function": 3, "address": 20, "quantity": 2, "values": [10, 20]}
+  ]
+}

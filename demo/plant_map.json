@@ -1,0 +1,26 @@
+{
+  "schema_version": "1",
+  "units": [
+    {
+      "id": 1,
+      "name": "Pump skid 2 — VFD cabinet",
+      "registers": [
+        {"address": 40001, "type": "uint16", "scale": 0.1, "unit": "degC", "min": -40, "max": 150, "note": "winding temperature"},
+        {"address": 40002, "type": "uint16", "scale": 1, "unit": "rpm", "min": 0, "max": 3600, "note": "shaft speed"},
+        {"address": 40011, "type": "uint16", "scale": 1, "unit": "", "min": 0, "max": 1, "note": "run command"},
+        {"address": 40021, "type": "uint16", "scale": 0.1, "unit": "bar", "min": 0, "max": 16, "note": "discharge setpoint"},
+        {"address": 40022, "type": "uint16", "scale": 0.1, "unit": "bar", "min": 0, "max": 16, "note": "suction setpoint"},
+        {"address": 30001, "type": "int16", "scale": 0.1, "unit": "degC", "min": -40, "max": 120, "note": "ambient temperature"},
+        {"address": 30002, "type": "uint16", "scale": 1, "unit": "%", "min": 0, "max": 100, "note": "valve position"}
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Discharge header",
+      "registers": [
+        {"address": 40001, "type": "uint16", "scale": 0.01, "unit": "bar", "min": 0, "max": 20, "note": "line pressure"},
+        {"address": 40002, "type": "uint16", "scale": 0.1, "unit": "degC", "min": -40, "max": 150, "note": "line temperature"}
+      ]
+    }
+  ]
+}
