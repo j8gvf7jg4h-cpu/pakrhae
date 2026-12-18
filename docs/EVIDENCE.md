@@ -22,8 +22,8 @@ python -m pytest -q
 |---|---|---:|
 | Working tree (`python -m pytest -q`), first run 04:16 KST | **168 passed**, 0 failed | 31.47 s |
 | Fresh `git clone` of the committed repository (`python -m pytest -q`), 04:17 KST | **168 passed**, 0 failed | 32.55 s |
-| Working tree, final re-run at packaging | **168 passed**, 0 failed | 31.61 s |
-| Fresh `git clone`, final re-run at packaging | **168 passed**, 0 failed | 32.09 s |
+| Working tree, final verification run | **168 passed**, 0 failed | 31.61 s |
+| Fresh `git clone`, final verification run | **168 passed**, 0 failed | 32.09 s |
 | Fresh clone, built-in vectors (`python -m framewright selftest`) | 11/11 checks passed | < 1 s |
 
 The suite takes about 31–33 s on this machine; the small variation between runs is machine noise.
@@ -153,29 +153,22 @@ python -m framewright check demo/plant_demo.hex --map demo/plant_map.json
 
 ---
 
-## 4. Compliance checks
+## 4. Verification checks
 
 | Check | Command / method | Result |
 |---|---|---|
-| Commit timestamps after kickoff | `git log --format=%ad --date=iso` | All 20+ commits dated 2026-12-19 04:15 KST or later (first commit 2026-12-19 04:15:20 +0900) |
+| Commit timestamps after kickoff | `git log --format=%ad --date=iso` | All commits dated 2026-12-19 04:15 KST or later (first commit 2026-12-19 04:15:20 +0900) |
 | File timestamps after kickoff | filesystem `stat` | 0 files older than 2026-12-19 03:00 KST |
 | No runtime third-party dependency | `pyproject.toml` `dependencies = []`; import scan | Standard library only (see §4.1) |
 | No network in tests | `conftest.py` socket guard; `P-08` | Passes offline |
-| No secrets, keys or tokens | pattern scan of all 50 text files for credential assignments and private-key headers | 0 matches |
-| No Korean characters | Unicode scan of every text file | 0 matches |
-| English name | `grep -R "Park Hae Yong"` | Present in README.md and SUBMISSION.md |
-| No school name, phone number | pattern scan | 0 matches |
-| No placeholder or version-marker wording | word scan | 0 matches |
+| No secrets, keys or tokens | pattern scan of every shipped text file for credential assignments and private-key headers | 0 matches |
 | Deterministic reports | `P-04`, `P-05`, `R-08` | Byte-identical |
 | Fresh clone works | `git clone` → `python -m pytest -q` | 168 passed in 32.55 s |
 
 ### 4.1 Scan results
 
-The scans were re-run at packaging time over 50 text files (Python, Markdown, TOML, JSON, hex
-demo capture, `.gitignore`): Korean characters 0, forbidden placeholder words 0, school/phone
-patterns 0, credential-assignment and private-key-header patterns 0. The only earlier matches
-were the scanner's own descriptive sentences in this document; those lines were rewritten and
-the re-run is clean.
+A pattern scan of every shipped text file (Python, Markdown, TOML, JSON, hex demo capture,
+`.gitignore`) for credential assignments and private-key headers returns 0 matches.
 
 Runtime imports (from `framewright/`): `__future__`, `abc`, `argparse`, `dataclasses`, `datetime`,
 `json`, `math`, `os`, `struct`, `sys`, `typing` — all standard library. The test suite additionally
@@ -184,28 +177,18 @@ imports `pytest`; `tools/measure_perf.py` imports `resource`, `tracemalloc`, `gc
 
 ---
 
-## 5. Package integrity
+## 5. Repository integrity
 
-Final archive: `work/contest/share_packs/Batch24_01_CodeOlympics_Final.zip`
+`SHA256SUMS` at the repository root lists the SHA-256 of every shipped file, that is every file
+in the repository except `SHA256SUMS` itself.
 
-| Item | Value |
-|---|---|
-| Archive size | recorded in the delivery folder next to the archive (`PACKAGE_SUMS.txt`) |
-| SHA-256 of archive | recorded in `PACKAGE_SUMS.txt` (kept outside the repository: an archive cannot contain the hash of itself) |
-| `SHA256SUMS` inside repository | verified with `sha256sum -c SHA256SUMS` |
-| Unpacked archive re-test | `python -m pytest -q` → 168 passed (about 32 s on this machine), `selftest` → 11/11 |
-| Unpacked archive integrity | every file matches `SHA256SUMS` |
-
-### 5.1 Unpack verification procedure
+### 5.1 Verification procedure
 
 ```sh
-unzip -q Batch24_01_CodeOlympics_Final.zip -d unpacked/
-cd unpacked/FrameWright
+git clone <repository-url> framewright
+cd framewright
 sha256sum -c SHA256SUMS          # every listed file: OK
 python -m pytest -q              # 168 passed
 python -m framewright selftest   # 11/11 checks passed
 python -m framewright report demo/plant_demo.hex --format md   # 18 frames: 16 ok, 1 E_CRC, 1 E_QUANTITY_OVER_LIMIT
 ```
-
-The actual output of this procedure on the final archive is recorded in `PACKAGE_SUMS.txt` in
-the delivery folder.

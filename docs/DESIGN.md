@@ -274,13 +274,14 @@ The README quotes only the measured numbers in `docs/EVIDENCE.md`.
 
 ## 9. Demo plan
 
-A 75-second English 1080p screen presentation: (1) the bench scenario plays a device with two
+An 85-second English 1080p screen presentation: (1) the bench scenario plays a device with two
 injected faults — a CRC byte-order swap and a quantity above the limit — and writes a capture;
 (2) `report` prints the verdict list; (3) `explain` shows the swapped-CRC frame with the hint;
 (4) `check --map` shows decoded engineering values and the out-of-range finding; (5) `pytest -q`
-shows the suite green. The scenario file and capture are committed, so a judge can re-run the
-same demo. The presentation is built from the actual command output; no voice-over or caption
-claims anything the screen does not show.
+shows the suite green; (6) the measured numbers and the repository layout close the walkthrough.
+The scenario file and capture are committed, so a judge can re-run the same demo. The
+presentation is built from the actual command output; no voice-over or caption claims anything
+the screen does not show.
 
 ## 10. Risks and responses
 
@@ -291,4 +292,4 @@ claims anything the screen does not show.
 | Timing checks need timestamps | Skipped and reported as skipped, never silently passed |
 | Map decode word-order errors | Hand-computed ABCD/CDAB vectors |
 | Performance claim that does not hold | Measured first, quoted with command and machine |
-| Secrets or local paths in the repository | Pre-submit scan, recorded in `docs/EVIDENCE.md` |
+| Secrets or local paths in the repository | Pattern scan of every shipped text file, recorded in `docs/EVIDENCE.md` |

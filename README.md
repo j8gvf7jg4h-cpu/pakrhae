@@ -20,7 +20,7 @@ network access, no API keys, no paid service.
 
 ![FrameWright report](gallery/04_report.png)
 
-*A 75-second English walkthrough (1080p) is in [video/framewright_demo_1080p.mp4](video/framewright_demo_1080p.mp4),
+*An 85-second English walkthrough (1080p) is in [video/framewright_demo_1080p.mp4](video/framewright_demo_1080p.mp4),
 and five 1920×1080 stills are in [gallery/](gallery/).*
 
 ---
@@ -298,7 +298,7 @@ framewright/            the package (standard library only)
   selftest.py           golden vectors without pytest
 tests/                  pytest suite (168 tests)
 demo/                   plant_demo.json, plant_demo.hex, plant_map.json
-docs/                   DESIGN.md, EVIDENCE.md, REVIEW.md
+docs/                   DESIGN.md, EVIDENCE.md
 gallery/                five 1920×1080 stills
 video/                  framewright_demo_1080p.mp4
 tools/measure_perf.py   performance measurement command used in §7
@@ -306,10 +306,8 @@ tools/measure_perf.py   performance measurement command used in §7
 
 ---
 
-## 10. Team and submission
+## 10. Team and repository documents
 
 * **Team member:** Park Hae Yong (solo entry), Precision lane.
-* **Regulation checklist and links:** [SUBMISSION.md](SUBMISSION.md).
 * **Evidence behind every number in this README:** [docs/EVIDENCE.md](docs/EVIDENCE.md).
-* **Five-perspective self review:** [docs/REVIEW.md](docs/REVIEW.md).
-* **Design re-expressed inside the repository:** [docs/DESIGN.md](docs/DESIGN.md).
+* **Design inside the repository:** [docs/DESIGN.md](docs/DESIGN.md).
