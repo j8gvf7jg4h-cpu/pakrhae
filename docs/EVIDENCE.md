@@ -6,7 +6,7 @@ the event build window (2026-12-19 03:00 KST – 2026-12-22 03:00 KST).
 
 * **Machine:** Linux 6.12.118-guest-1.2 x86_64 container
 * **Python:** 3.12.16; **pytest:** 9.2.0
-* **Measured at:** 2026-12-19 04:16–04:20 KST
+* **Measured at:** 2026-12-19 04:16–04:20 KST; final verification of the published tree 05:39–05:40 KST
 
 ---
 
@@ -24,9 +24,11 @@ python -m pytest -q
 | Fresh `git clone` of the committed repository (`python -m pytest -q`), 04:17 KST | **168 passed**, 0 failed | 32.55 s |
 | Working tree, final verification run | **168 passed**, 0 failed | 31.61 s |
 | Fresh `git clone`, final verification run | **168 passed**, 0 failed | 32.09 s |
+| Working tree, published tree verification run (05:39 KST) | **168 passed**, 0 failed | 22.45 s |
+| Fresh `git clone` of the published commit (05:40 KST) | **168 passed**, 0 failed | 22.59 s |
 | Fresh clone, built-in vectors (`python -m framewright selftest`) | 11/11 checks passed | < 1 s |
 
-The suite takes about 31–33 s on this machine; the small variation between runs is machine noise.
+The suite takes 22–33 s on this machine; wall time varies with machine load.
 
 The slowest tests are the deliberately huge ones: the 10 MB capture (`I-09`, 14.81 s), 250 random
 byte streams through the red-team session (5.27 s), 10,000 random seeds (`P-01`, 4.70 s), and the
@@ -163,7 +165,7 @@ python -m framewright check demo/plant_demo.hex --map demo/plant_map.json
 | No network in tests | `conftest.py` socket guard; `P-08` | Passes offline |
 | No secrets, keys or tokens | pattern scan of every shipped text file for credential assignments and private-key headers | 0 matches |
 | Deterministic reports | `P-04`, `P-05`, `R-08` | Byte-identical |
-| Fresh clone works | `git clone` → `python -m pytest -q` | 168 passed in 32.55 s |
+| Fresh clone works | `git clone` → `python -m pytest -q` | 168 passed in 22.59 s on the published commit |
 
 ### 4.1 Scan results
 
